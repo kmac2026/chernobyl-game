@@ -9,8 +9,18 @@ import {
   coordKey, coordLabel, coordsEqual, defaultTurnFlags,
 } from './types';
 import { RNG } from './rng';
+// ----------------------------------------------------------
+// Deck initialisation
+// ----------------------------------------------------------
+
+export function buildInitialDecks(rng: RNG): { wasteDeck: WasteCard[]; eventDeck: EventCard[] } {
+  return {
+    wasteDeck: rng.shuffle([...WASTE_DECK]),
+    eventDeck: rng.shuffle([...EVENT_DECK_BASE]),
+  };
+}
 import { buildInitialDecks, drawWasteCard, applySpawnWaste, drawEventCard } from './waste';
-import { processDrawnEventCard, activateUseLaterCard } from './eventEffects';
+import { processDrawnEventCard, activateUseLaterCard } from "./waste";
 import { selectKeptDice, unitAllowedInMode, getValidMoveTargets, applyMoveUnit, adjustSteps } from './movement';
 import { canEvolve, applyEvolve, placeEgg, countUnits } from './evolution';
 import { resolveCombat, canAttack } from './combat';
