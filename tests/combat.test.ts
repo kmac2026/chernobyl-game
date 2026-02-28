@@ -15,8 +15,8 @@ describe('rollHits', () => {
       const rng = makeRng(seed);
       const n = 5;
       const hits = rollHits(n, rng);
-      expect(hits).toBeGreaterThanOrEqualTo(0);
-      expect(hits).toBeLessThanOrEqualTo(n);
+      expect(hits).toBeGreaterThanOrEqual(0);
+      expect(hits).toBeLessThanOrEqual(n);
     }
   });
 });

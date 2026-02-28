@@ -212,8 +212,8 @@ describe('phase sequence', () => {
     state = actionRollDice(state);
     expect(state.dice).toHaveLength(3);
     state.dice.forEach((d) => {
-      expect(d).toBeGreaterThanOrEqualTo(1);
-      expect(d).toBeLessThanOrEqualTo(6);
+      expect(d).toBeGreaterThanOrEqual(1);
+      expect(d).toBeLessThanOrEqual(6);
     });
   });
 

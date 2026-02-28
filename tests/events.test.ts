@@ -1,8 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { EVENT_DECK_BASE, getEventCardById } from '../engine/data/events';
 import { WASTE_DECK } from '../engine/data/wasteDeck';
-import { buildInitialDecks } from '../engine/waste';
-import { processDrawnEventCard, activateUseLaterCard } from '../engine/eventEffects';
+import { buildInitialDecks, processDrawnEventCard, activateUseLaterCard } from '../engine/waste';
 import { createInitialState, actionDrawEvent, checkWinConditions } from '../engine/gameEngine';
 import { GameState, EventCard, defaultTurnFlags } from '../engine/types';
 import { RNG } from '../engine/rng';
@@ -40,9 +39,9 @@ describe('WASTE_DECK', () => {
   it('all coordinates are within 13x13 board', () => {
     for (const card of WASTE_DECK)
       for (const coord of card.coordinates) {
-        expect(coord.col).toBeGreaterThanOrEqualTo(0);
+        expect(coord.col).toBeGreaterThanOrEqual(0);
         expect(coord.col).toBeLessThan(13);
-        expect(coord.row).toBeGreaterThanOrEqualTo(0);
+        expect(coord.row).toBeGreaterThanOrEqual(0);
         expect(coord.row).toBeLessThan(13);
       }
   });
@@ -58,11 +57,11 @@ describe('Shuffle card', () => {
     const rng = new RNG(42);
     const { eventDeck } = buildInitialDecks(rng);
     const shuffleIdx = eventDeck.findIndex((c) => c.id === 'shuffle');
-    expect(shuffleIdx).toBeGreaterThanOrEqualTo(0);
+    expect(shuffleIdx).toBeGreaterThanOrEqual(0);
     const lo = Math.floor(eventDeck.length / 3);
     const hi = Math.floor((2 * eventDeck.length) / 3);
-    expect(shuffleIdx).toBeGreaterThanOrEqualTo(lo);
-    expect(shuffleIdx).toBeLessThanOrEqualTo(hi + 1);
+    expect(shuffleIdx).toBeGreaterThanOrEqual(lo);
+    expect(shuffleIdx).toBeLessThanOrEqual(hi + 1);
   });
 
   it('drawing shuffle card reshuffles discards back in', () => {

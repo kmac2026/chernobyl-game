@@ -15,6 +15,67 @@ import {
 import { WASTE_DECK } from './data/wasteDeck';
 import { EVENT_DECK_BASE } from './data/events';
 import { RNG } from './rng';
+import { removeWall } from './walls';
+import { applyFreeEvolve } from './evolution';
+
+// ----------------------------------------------------------
+// Build initial decks (exported for tests and engine)
+// ----------------------------------------------------------
+
+/** Shuffle waste + event decks and insert the shuffle card near the middle. */
+export function buildInitialDecks(rng: RNG): { wasteDeck: WasteCard[]; eventDeck: EventCard[] } {
+  const wasteDeck = rng.shuffle([...WASTE_DECK]);
+  const shuffleCard = EVENT_DECK_BASE.find((c) => c.id === 'shuffle')!;
+  const otherCards = EVENT_DECK_BASE.filter((c) => c.id !== 'shuffle');
+  const shuffledOthers = rng.shuffle(otherCards);
+  const lo = Math.floor(shuffledOthers.length / 3);
+  const hi = Math.floor((2 * shuffledOthers.length) / 3);
+  const insertAt = rng.nextInt(lo, Math.max(lo, hi));
+  const eventDeck = [
+    ...shuffledOthers.slice(0, insertAt),
+    shuffleCard,
+    ...shuffledOthers.slice(insertAt),
+  ];
+  return { wasteDeck, eventDeck };
+}
+
+// ----------------------------------------------------------
+// Internal helpers used by event card effects
+// ----------------------------------------------------------
+
+const BOARD_CENTER: Coord = { col: 6, row: 6 };
+
+function giveCurrentPlayerWaste(
+  state: GameState,
+  amount: number,
+  reason: string,
+): GameState {
+  const players = state.players.map((p, i) =>
+    i === state.currentPlayerIndex ? { ...p, waste: p.waste + amount } : p,
+  );
+  return {
+    ...state,
+    players,
+    log: [
+      ...state.log,
+      `${reason}: ${players[state.currentPlayerIndex].name} gains ${amount} waste.`,
+    ],
+  };
+}
+
+function getCenterArea(): Coord[] {
+  const coords: Coord[] = [];
+  for (let dc = -1; dc <= 1; dc++) {
+    for (let dr = -1; dr <= 1; dr++) {
+      coords.push({ col: BOARD_CENTER.col + dc, row: BOARD_CENTER.row + dr });
+    }
+  }
+  return coords;
+}
+
+function handleShuffleCard(state: GameState, rng: RNG): GameState {
+  return applyShuffleCard(state, rng);
+}
 
 // ----------------------------------------------------------
 // Waste spawning
